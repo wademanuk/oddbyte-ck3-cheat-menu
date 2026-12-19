@@ -2,6 +2,14 @@
 
 ## Verified coverage
 
+Version 1.8.0 passed 123 regression tests and 6,471 engine checks on CK3 1.21.2 Florin for macOS. The final run had no Oddbyte script errors or GUI warnings.
+
+The 1.8.0 tests cover hostile and personal schemes, opposing factions, feudal, clan and tribal conversions, authority and election laws, nickname assignment, recruitment, regiment growth, reinforcements, cleanup and shortcut state. Tests check that a war ending during review disables Apply and that ordinary hooks survive Oddbyte cleanup. The building generator accepts both single and alternative district prerequisites.
+
+Treasury, provisions and court grandeur were exercised on eligible rulers. The test campaign lacked eligible rulers for influence, merit and herd, and lacked the expansions needed for Wanua and Administrative conversions. Those positive paths still need playtesting. The suite checks restrictions and game parsing for these features.
+
+In a separate windowed campaign on macOS, both portraits, the top bar, Recent, compact mode, exact gold preview, Apply and Cancel were checked on screen. Hiding and resetting the button restored it to the map during preview testing. Reset after a manual drag still needs a player check.
+
 The **1.6.1 build** passed **108 Python regression tests** and **6,248 native engine checks** against CK3 **1.21.0 on macOS**, with no mod-specific script errors or GUI warnings. The checks include the ruler tools, Florin compatibility changes and the existing gameplay regression suite.
 
 The release mod is designed for **Windows, macOS and Linux**, using the same ZIP on all three. It contains CK3 scripts, GUI definitions and localisation files, with no platform-specific executable. Windows coverage is limited to the manual checks below; Linux has not been playtested by us. The optional developer engine-check harness currently runs on macOS only; players do not need that harness or Python.

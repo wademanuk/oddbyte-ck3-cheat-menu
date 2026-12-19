@@ -1,12 +1,12 @@
 """Window pages for the extended editors. All actions were registered before dispatch."""
 for n in editor_meta['pages']:
  extra = ''
- if n in [640,660]:
-  field = 'wars' if n == 640 else 'artifacts'
-  extra = 'clear_variable_list = twcm_editor_' + field + '\nscope:twcm_target = { ' + ('every_character_war' if n == 640 else 'every_character_artifact') + ' = { root = { add_to_variable_list = { name = twcm_editor_' + field + ' target = prev } } } }'
+ if n in [640,660,840]:
+  field = 'wars' if n in (640,840) else 'artifacts'
+  extra = 'clear_variable_list = twcm_editor_' + field + '\nscope:twcm_target = { ' + ('every_character_war' if field == 'wars' else 'every_character_artifact') + ' = { root = { add_to_variable_list = { name = twcm_editor_' + field + ' target = prev } } } }'
  sgui('twcm_editor_nav_' + str(n), 'twcm_ui_prepare_effect = yes set_variable = { name = twcm_ui_page value = ' + str(n) + ' }\n' + extra)
 label('twcm_editor_trait_browser_label', 'Browse all traits')
-for key, text in [('tools','Tools & editors'),('pins','Pinned characters'),('search','Search'),('favourites','Favourites'),('active','Active boosts')]:
+for key, text in [('tools','Tools & editors'),('pins','Pinned characters'),('search','Search'),('favourites','Favourites'),('active','Removal centre')]:
  label('twcm_editor_tab_' + key, text)
 label('twcm_editor_star', '☆')
 label('twcm_editor_star_on', '★')
@@ -17,7 +17,7 @@ label('twcm_editor_backspace', 'Delete last digit')
 label('twcm_editor_refresh', 'Refresh list')
 label('twcm_editor_search_help', 'Click letters to search a word start, for example GEN, COURT or GOLD. Clear shows all choices.')
 label('twcm_editor_fav_help', 'Click a star beside an action to save it here. Favourites use the names above when clicked; they do not pin a character. Normal requirements and reviews still apply.')
-label('twcm_editor_active_help', 'Only removable boosts active on the selected character appear below. Resource, base-skill, age and ownership changes are not undoable here. County boosts have removal buttons in Realm & buildings.')
+label('twcm_editor_active_help', 'Remove Oddbyte bonuses from Selected, their holdings and their artifacts. Check Other before clearing hooks or opinion. Permanent edits cannot be reversed here.')
 label('twcm_editor_pin_help', 'Save the selected character into a slot. Select edits that person; Other uses them for two-character tools. Slots are saved with your current ruler. Dead characters cannot be selected.')
 label('twcm_editor_number_header', 'Chosen number: ' + number_text)
 label('twcm_editor_number_help', 'Clear, then click digits to enter any whole number from 0 to 999,999. Each action shows its allowed range. Review the value and recipient before applying.')
@@ -46,12 +46,12 @@ def star(entry, x=553):
  tooltip=label('twcm_star_help', 'Save or remove this action in Favourites.'))
 
 
-def action_row(entry, favourite=False, search=False):
+def action_row(entry, favourite=False, search=False, query='twcm_search'):
  conditions = []
  if favourite:
   conditions.append("GetPlayer.MakeScope.Var('twcm_fav_" + entry['id'] + "').IsSet")
  if search:
-  conditions.append(search_expression(entry['title']))
+  conditions.append(search_expression(entry['title'],query))
  visible = conditions[0] if len(conditions) == 1 else ('And( ' + ', '.join(conditions) + ' )' if conditions else None)
  return 'widget = { size = { 610 39 } ' + ('visible = "[' + visible + ']" ' if visible else '') + button('action_' + entry['id'], entry['key'], entry['id'], 0, 0, 542, 36) + star(entry) + '}\n'
 
@@ -85,7 +85,7 @@ hub += '''button_standard = {
  onclick = "[ExecuteConsoleCommand('debug_mode')]"
 }
 '''
-for dest, title in [(700,'Legitimacy, dread and tyranny'),(710,'Languages and cultural acceptance'),(720,'Dynasty legacies'),(730,'Education and guardians'),(740,'Alliances'),(601,'Browse all traits'),(605,'Set exact values'),(610,'Court and prisoners'),(620,'Family and dynasty'),(630,'Titles, vassals and contracts'),(640,'Wars and truces'),(650,'Culture picker'),(651,'Faith picker'),(652,'Discover innovations'),(653,'Culture traditions'),(654,'Rite doctrines'),(655,'Rite tenets'),(660,'Artifacts'),(670,'Create a character')]:
+for dest, title in [*power_pages.items(),(760,'Create men-at-arms'),(700,'Legitimacy, dread and tyranny'),(710,'Languages and cultural acceptance'),(720,'Dynasty legacies'),(730,'Education and guardians'),(740,'Alliances'),(601,'Browse all traits'),(605,'Set exact values'),(610,'Court and prisoners'),(620,'Family and dynasty'),(630,'Titles, vassals and contracts'),(640,'Wars and truces'),(650,'Culture picker'),(651,'Faith picker'),(652,'Discover innovations'),(653,'Culture traditions'),(654,'Rite doctrines'),(655,'Rite tenets'),(660,'Artifacts'),(670,'Create a character')]:
  hub += link(dest, title)
 add_page(600,'Tools & editors',hub)
 
@@ -136,13 +136,13 @@ search += editor_note('search_names','Search covers action names and trait names
 search += ''.join(action_row(e,search=True) for e in sorted(all_entries,key=lambda e:e['title'].casefold()))
 add_page(680,'Search actions',search)
 
-active = note('twcm_editor_active_help',105)
+active = note('twcm_editor_active_help',86)+group_rows('cleanup')+editor_note('individual','Individual active boosts',32)
 for entry in active_boosts:
  active += 'widget = { size = { 610 39 } visible = "' + ui_expr(entry['id'],'IsValid') + '" ' + button('active_' + entry['id'],entry['key'],entry['id']) + '}\n'
 active += link(601,'Browse current traits') + link(70,'County boosts and buildings')
 # County navigation is an existing page, not an extended editor page.
 active = active.replace("GetScriptedGui( 'twcm_editor_nav_70' )", "GetScriptedGui( 'twcm_ui_nav_70' )")
-add_page(604,'Active boosts',active)
+add_page(604,'Removal centre',active)
 
 keypad = textline('twcm_editor_number_header',size=24,h=42)+note('twcm_editor_number_help',68)
 keypad += 'widget = { size = { 610 82 } '
@@ -157,7 +157,7 @@ keypad += '}\n'
 add_page(605,'Set exact values',keypad + group_rows('exact'))
 add_page(610,'Court and prisoners',editor_note('court','Selected character is the ruler or jailer. Other character is the person to recruit, appoint, imprison or release. Choose Other by portrait or from Pinned characters.',84)+group_rows('court'))
 add_page(620,'Family and dynasty',link(720,'Dynasty legacies')+link(730,'Education and guardians')+editor_note('family','These tools act on the two named characters. Marriage, adoption and dynasty changes can alter inheritance. Read the review before applying.',75)+group_rows('family'))
-add_page(630,'Titles and vassals',link(770,'Realm succession')+editor_note('titles','Right-click a title owner > Cheat Menu: Edit a Title. Pick a county-or-higher title, then review a transfer here. These buttons change actual ownership; the existing claim tools remain separate.',104)+textline(label('twcm_editor_chosen_title','Chosen title: '+title_text),h=42)+group_rows('titles')+editor_note('contracts','Contracts below belong to the selected feudal vassal and their own liege. Other character is not used.',60)+group_rows('contracts'))
+add_page(630,'Titles and vassals',link(870,'Title elections')+link(810,'Authority and inheritance')+link(770,'Realm succession')+editor_note('titles','Right-click a title owner > Cheat Menu: Edit a Title. Pick a county-or-higher title, then review a transfer here. These buttons change actual ownership; the existing claim tools remain separate.',104)+textline(label('twcm_editor_chosen_title','Chosen title: '+title_text),h=42)+group_rows('titles')+editor_note('contracts','Contracts below belong to the selected feudal vassal and their own liege. Other character is not used.',60)+group_rows('contracts'))
 
 
 def choice_list(kind):
@@ -234,5 +234,9 @@ add_page(730,'Education and guardians',
  editor_note('education','Selected is the child; Other is the guardian. To replace a guardian, select that guardian as Other and remove them first. Guardianship edits require both people at home at the same court. Education focus needs age 6–15.',124)+group_rows('education'))
 add_page(740,'Alliances',editor_note('alliances','Selected and Other are the two rulers. Create an alliance without negotiation or marriage, or break their existing alliance. Reviews keep the original pair. Existing wars are unchanged.',105)+group_rows('alliances'))
 add_page(750,'Body & identity',editor_note('weight','Change the selected adult’s current weight. Reset returns it to the game’s midpoint.',57)+group_rows('weight')+group_rows('sexuality'))
-add_page(760,'Create men-at-arms',editor_note('regiments','Add a regiment to the selected ruler’s personal men-at-arms for free. You need a free slot and access to the unit. Normal upkeep applies.',70)+group_rows('regiments'))
+units=editor_note('regiments','Add a size-1 regiment for free. You need a free slot and access to the unit. Normal upkeep applies.',55)+link(840,'Armies and regiment size')+search_box('twcm_unit_filter')
+units+=''.join(action_row(e,search=True,query='twcm_unit_filter') for e in editor_groups['regiments'])
+add_page(760,'Create men-at-arms',units)
 add_page(770,'Realm succession',editor_note('succession','Change the selected ruler’s realm succession law for free. Check the succession screen for the resulting heirs and individual title laws.',70)+group_rows('succession'))
+
+exec((ROOT/'tools/power_ui.py').read_text(),globals())

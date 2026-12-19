@@ -1,9 +1,10 @@
 ODDBYTE — CK3 CHEAT MENU: TESTING
 
-Version 1.7.0 works with CK3 1.21.0.3 Florin.
-Oddbyte has been playtested on macOS and Windows. This update was tested on
-macOS. 109 regression tests and 6,315 in-game checks passed.
-No mod-specific script errors or GUI warnings in the final native run.
+Version 1.8.0 passed 123 regression tests and 6,471 engine checks on CK3 1.21.2 Florin for macOS. The final run had no Oddbyte script errors or GUI warnings.
+Oddbyte has also been playtested on Windows in earlier releases.
+The 1.8.0 review covers schemes, factions, laws, governments, nicknames, regiments,
+temporary armies, shortcut state, removal tools and alternative district prerequisites.
+Administrative and Wanua conversion, influence, merit and herd need eligible DLC playtests.
 Coverage includes targets, reviews, catalogs, titles, contracts, artifacts, war outcomes,
 ruler standing, languages/acceptance, legacy choices and renown/level preservation,
 education/guardians, alliances, Florin settlement size and district construction, stale

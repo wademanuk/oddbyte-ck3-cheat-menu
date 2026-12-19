@@ -2,7 +2,7 @@
 
 **Designed for Windows, macOS and Linux. Use the same release ZIP on all three platforms.** The mod uses CK3 scripts, GUI definitions and localisation files. No Python, console commands or platform-specific installer are needed to play.
 
-Built for CK3 **1.21.x**, including the latest Florin hotfix. Playtested on **macOS and Windows**. See the [testing notes](TESTING.md) for coverage and limits. Back up a campaign separately before upgrading it across CK3 versions.
+Built for CK3 **1.21.x**, including 1.21.2 Florin. Playtested on **macOS and Windows**. See the [testing notes](TESTING.md) for coverage and limits. Back up a campaign separately before upgrading it across CK3 versions.
 
 ## 1. Download and extract
 
@@ -92,11 +92,12 @@ The installation folder and script identifiers are retained from earlier version
 ## If the Cheats button is missing in a campaign
 
 1. From the campaign map, press **F9** (the default Decisions shortcut), scroll down and choose **Open Cheat Menu → Open window**. If the decision panel is cut off, lower **GUI Scaling** in the game settings. If the window still doesn't appear, try **Open Classic Cheat Menu** in Decisions; it uses a regular game event.
-2. If neither decision appears, restart CK3 with a new playset containing only one copy of **Oddbyte — CK3 Cheat Menu**. Check the mod version in the launcher and test in a fresh single-player game so your main save stays untouched.
-3. If the Decisions entry opens the window but the map button is still missing, include your screen resolution, in-game GUI scaling, and a screenshot of the lower-right map area in your [bug report](TESTING.md#report-a-problem). Say whether the issue also happens with Oddbyte as the only enabled mod.
+2. If Oddbyte opens, choose **Full menu** if needed, then **Settings → Reset Cheats button position**. Close Decisions to see the button again.
+3. If neither decision appears, restart CK3 with a new playset containing only one copy of **Oddbyte — CK3 Cheat Menu**. Check the mod version in the launcher and test in a fresh single-player game so your main save stays untouched.
+4. If the Decisions entry opens the window but the map button is still missing, include your screen resolution, in-game GUI scaling, and a screenshot of the lower-right map area in your [bug report](TESTING.md#report-a-problem). Say whether the issue also happens with Oddbyte as the only enabled mod.
 
 ## Saves and removal
 
 Make a separate save before trying major cheats. Resources, skills, age, claims, family links, ownership and other permanent edits stay when saved. Removing the mod does not reverse them.
 
-Remove unwanted character/county boosts using their removal buttons before disabling the mod. Custom traits and expanded district capacity depend on the mod's definitions. Keep an unchanged save if you want to return to a campaign without the mod.
+Use **Removal centre** to clear unwanted character and county boosts before disabling the mod. Custom traits and expanded district capacity depend on the mod's definitions. Keep an unchanged save if you want to return to a campaign without the mod.

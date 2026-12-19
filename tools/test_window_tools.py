@@ -33,6 +33,11 @@ class WindowTests(unittest.TestCase):
      actual=get(branch,'if')
     else:actual=get(get(self.guis[name],'effect'),'if')
     effects=[e for e in actual if e.key!='limit']
+    if payload:
+     history=effects.pop().value
+     self.assertEqual(get(history[-2].value,'name'),'twcm_latest')
+     self.assertEqual(get(history[-2].value,'value'),'flag:'+name)
+     self.assertEqual(history[-1].key,'twcm_remember_effect')
     if not payload and navigation is None:
      self.assertEqual([(e.key,e.value) for e in effects],[('remove_variable','twcm_ui_open')],name)
     else:self.assertEqual(effects,payload,name)

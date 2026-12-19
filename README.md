@@ -10,11 +10,17 @@ A single-player cheat menu and character editor for **Crusader Kings III**. Chan
 
 [Installation](docs/INSTALLATION.md) · [Feature guide](docs/FEATURES.md) · [Report a bug](https://github.com/wademanuk/oddbyte-ck3-cheat-menu/issues)
 
-**Version 1.7.0 · CK3 1.21.x · English · Single-player**
+**Version 1.8.0 · CK3 1.21.x · English · Single-player**
 
 **Designed for Windows, macOS and Linux — one release ZIP for all three.**
 
 ![Oddbyte cheat menu showing character selection and resource controls](docs/images/overview.jpg)
+
+## New in 1.8.0 — Power & Politics
+
+Open **Tools & editors** to manage schemes and factions, change governments and laws, or choose a nickname. Recruit cultural and special units, raise reinforcements for one war and add resources for your court, camp or government.
+
+Use a cheat, open **Recent** and click **1**, **2** or **3** beside it to add a shortcut. **Compact** keeps the shortcuts and everyday controls visible in a smaller window. **Settings** lets you hide or reset the floating Cheats button.
 
 ## What you can do
 
@@ -22,9 +28,9 @@ A single-player cheat menu and character editor for **Crusader Kings III**. Chan
 | --- | --- |
 | Resources and character | Gold, prestige, piety, renown, legitimacy, dread, tyranny, stress, skills, age, health, fertility, weight and sexuality |
 | Traits and lifestyles | Trait browser, trait experience, lifestyle experience and perk points |
-| Diplomacy and family | Alliances, hooks, opinions, secrets, guardians, education, marriage, betrothal, adoption and cadet branches |
+| Diplomacy and family | Schemes, alliances, hooks, opinions, secrets, guardians, education, marriage, betrothal, adoption and cadet branches |
 | Dynasty | Individual legacy unlocks, with normal track order and required trait choices |
-| Realm and titles | Claims, title transfers, vassals, contracts, succession laws, counties and fast construction |
+| Realm and titles | Government, authority, elections, factions, claims, title transfers, vassals, contracts, succession laws, counties and fast construction |
 | Military | Create men-at-arms, refill existing troops, improve commanders and resolve a selected war |
 | Culture and religion | Languages, cultural acceptance, culture/faith/rite changes, innovations, traditions, doctrines and tenets |
 | Court and artifacts | Recruitment, council appointments, character creation and artifact tools |
@@ -53,7 +59,7 @@ No debug mode or console commands are required. To toggle CK3’s debug mode for
 ## Compatibility and limits
 
 - Designed for the **Windows, macOS and Linux** desktop versions of CK3 **1.21.x**. The mod uses CK3 scripts, GUI definitions and localisation files; it has no platform-specific executable.
-- Playtested on **macOS and Windows**. Compatible with the latest **CK3 1.21 Florin hotfix**. Use a separate save when upgrading a campaign from an earlier CK3 patch.
+- Playtested on **macOS and Windows**. Compatible with **CK3 1.21.2 Florin**. Use a separate save when upgrading a campaign from an earlier CK3 patch.
 - Relevant DLC features still require their DLC. The catalog does not include extra choices added by other mods.
 - Make a separate save before enabling the mod in an existing campaign or updating CK3. Many changes to titles, family links and religious rules have no undo button.
 - Remove unwanted custom boosts before disabling the mod. Added district-slot capacity depends on the mod remaining enabled.

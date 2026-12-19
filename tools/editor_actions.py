@@ -317,7 +317,7 @@ for resource, expression in [('gold','gold'), ('prestige','prestige'), ('piety',
   body += f' if = {{ limit = {{ gold > scope:twcm_editor_number }} remove_short_term_gold = {{ value = gold subtract = scope:twcm_editor_number }} }} else = {{ add_gold = scope:twcm_editor_delta }}'
  else: body += f' add_{resource} = scope:twcm_editor_delta'
  single('exact_' + resource, 'Set ' + resource + ' to chosen number', body, group='exact',
- help_text='Set the selected character\'s ' + resource + ' balance to ' + number_text + '. Existing prestige/fame or piety/devotion progression is not reset. Native balance limits apply.')
+ help_text='Set the selected character\'s ' + resource + ' balance to ' + number_text + {'gold':'. This replaces the current balance.','prestige':'. Fame stays unchanged.','piety':'. Devotion stays unchanged.'}[resource])
 editor_action('exact_renown', 'Set dynasty renown to chosen number', 'scope:twcm_editor_dynasty = { add_dynasty_prestige = { value = scope:twcm_editor_number subtract = dynasty_prestige } }', 'exists = scope:twcm_editor_dynasty scope:twcm_target.dynasty = scope:twcm_editor_dynasty', group='exact',
  help_text="Set [GetPlayer.MakeScope.Var('twcm_editor_dynasty').Dynasty.GetName] dynasty renown to " + number_text + '. Affects the whole dynasty; unlocked legacies remain. Apply is disabled if the selected character changes dynasty during review.')
 single('exact_age', 'Set age to chosen number', 'set_age = scope:twcm_editor_number', 'scope:twcm_editor_number >= 16 scope:twcm_editor_number <= 120', group='exact',
@@ -427,6 +427,8 @@ for regiment, name, requirements, explanation in [
         help_text='Creates one size-1 regiment for the selected ruler, with no recruitment cost. '
         'Requires a free slot and access to this unit. Normal upkeep applies.' + explanation)
 
+exec((ROOT/"tools/power_tools.py").read_text(),globals())
+
 # A shared star toggle works for every catalogued action, including legacy adapters.
 for action in list(editor_actions.values()):
  field = 'twcm_fav_' + action['id']
@@ -443,7 +445,7 @@ for page, data in ui_pages.items():
 
 # Separate native title picker for ownership edits; claims keep their existing beneficiary model.
 label('twcm_editor_title_interaction', 'Cheat Menu: Edit a Title')
-label('twcm_editor_title_interaction_desc', 'Choose a title to transfer to the selected character. No ownership changes until you review and apply a transfer in the editor.')
+label('twcm_editor_title_interaction_desc', 'Pick a title to transfer or change its election law. Choosing a title alone changes nothing.')
 write('common/character_interactions/twcm_editor_interactions.txt', '''twcm_editor_title_interaction = {
  category = interaction_category_friendly common_interaction = yes interface_priority = 109 icon = vassal_claim_liege_title_interaction
  desc = twcm_editor_title_interaction_desc use_diplomatic_range = no ignores_pending_interaction_block = yes auto_accept = yes
@@ -458,7 +460,7 @@ write('common/character_interactions/twcm_editor_interactions.txt', '''twcm_edit
  ai_will_do = { base = 0 }
 }
 ''')
-editor_meta = {'pages': [600,601,602,603,604,605,610,620,630,640,650,651,652,653,654,655,660,670,680,700,710,720,730,740,750,760,770],
+editor_meta = {'pages': [600,601,602,603,604,605,610,620,630,640,650,651,652,653,654,655,660,670,680,700,710,720,730,740,750,760,770,*power_pages],
  'traits': len(editor_traits), 'cultures': len(catalog['cultures']), 'faiths': len(catalog['faiths']),
  'innovations': len(catalog['innovations']), 'traditions': len(catalog['traditions']),
  'doctrines': sum(len(v['choices']) for v in catalog['doctrine_groups'].values()), 'tenets': len(catalog['tenets']),

@@ -2,6 +2,30 @@
 
 Use the names in the header to check who will be affected. The selected character receives character edits; Other is used by two-person tools. Major actions open a review.
 
+## Quick actions and compact mode
+
+- Use a cheat, then open **Recent**. The last ten different actions are shown, newest first. Cancelling a review keeps the old list.
+- Click **1**, **2** or **3** beside an action to put it on the top bar. Click the same number beside another action to replace it. Clearing history keeps the shortcuts.
+- Repeating uses the current people, amount and picked object. Major edits still ask you to confirm. Exact values compare the current and proposed amounts. Skill reviews show the total now and the new base value, since bonuses still apply.
+- **Compact** shows both characters, three shortcuts, four balances and stress relief. **Full menu** restores the main window. Quick actions and settings belong to the current player character.
+- **Settings** can hide the map button. Reopen via **Decisions → Open Cheat Menu**, then choose **Settings → Reset Cheats button position** to bring it back. Close Decisions to see it.
+
+## Power & Politics
+
+All of these pages are in **Tools & editors**.
+
+- **Schemes** exposes hidden hostile schemes to Selected, stops current murder attempts against Selected, or advances personal schemes run by Selected by 50. Success is still determined by CK3.
+- **Factions** resets discontent, removes Other from factions against Selected, or disbands all factions against Selected. Factions at war are skipped. New factions can form.
+- **Government** changes an independent ruler at peace between Feudal, Clan, Tribal and, with All Under Heaven, Wanua. Administrative conversion requires Roads to Power and a house head of king rank or higher. Leaving administrative rule uses CK3’s feudal or clan conversion. Save first. Estates, vassals, succession, contracts and valid holdings can change.
+- **Authority and inheritance** sets crown or tribal authority and offers five gender laws. Check the resulting heir. Faith, government and individual title rules can affect inheritance.
+- **Title elections** applies Feudal, Saxon, Scandinavian or Gaelic Elective to one eligible title, or removes one of those laws. Select its holder, right-click that ruler, choose **Cheat Menu: Edit a Title** and pick a duchy or higher. Saxon requires at least a kingdom. Special elections are protected.
+- **Special resources** adds treasury funds, influence, merit, herd, provisions or court grandeur where the character uses them. DLC and normal caps apply.
+- **Nicknames** lets you search 730 distinct English names, replace the current nickname or clear it. Names that need a specific event context are excluded.
+
+## Removal centre
+
+Remove individual active boosts or clear the selected character’s Oddbyte presets, construction, health and fertility bonuses together. Separate controls remove county support, artifact craftsmanship, Oddbyte hooks on Other and Other’s opinion adjustment. Empty holdings can lose extra district capacity once construction is finished. Developed holdings keep their slots. Permanent edits such as title transfers, government changes, skills and artifact rarity remain. Use a separate save for rollback.
+
 ## Move the Cheats button
 
 Drag the grip to the left of **Cheats** to move the button. Click **Cheats** to open the window. The button hides while **Decisions** is open and returns when you close it.
@@ -73,9 +97,7 @@ Open **Tools & editors → Enable CK3 debug mode** to turn on CK3’s debug cons
   that person; Other chooses them for two-character tools; Clear empties the slot.
   Dead pins cannot be selected. Pins and favourites are saved on your current player ruler;
   choose them again after succession or switching player characters if needed.
-- Active boosts shows removable construction, health/fertility and preset boosts on the
-  selected character. County boost removal remains in Realm & buildings. This is not an
-  undo history for resource, base-skill, age, trait-opposite, family or ownership changes.
+- Use **Removal centre** to review and clear Oddbyte bonuses.
 - Hover over an unavailable action for its requirements. Major changes review the original
   subject, other person, picked object and number. Long reviews scroll. Cancel changes nothing.
 
@@ -153,8 +175,8 @@ Open **Tools & editors → Enable CK3 debug mode** to turn on CK3’s debug cons
 - Choose from 255 cultures or 104 faith types to change only the selected person.
   Match Other copies the person's actual culture, faith and rite, including campaign-created
   cultures and rites. Counties and relatives are not forcibly converted.
-- Discover one or all 133 innovations for the selected person's culture.
-  Add/remove 207 cultural traditions. Adding needs a free tradition slot. These changes
+- Discover one or all 134 innovations for the selected person's culture.
+  Add/remove 208 cultural traditions. Adding needs a free tradition slot. These changes
   affect everyone of that culture; normal technology/adoption costs and time are bypassed.
 - CK3 uses rites for active religious rules. The doctrine/tenet editors name the selected
   character's actual rite and affect its followers; other rites keep their own rules.
@@ -269,7 +291,8 @@ war, government and religion rules still apply. Claim changes persist when saved
   The opinion modifier does not stack with itself and stays on the county until removed.
 - Military: fill existing men-at-arms to their current troop capacity; replenish personal
   holding levy pools and garrisons. No regiments or additional capacity are created.
-- **Military → Create men-at-arms** adds one size-1 regiment of Light Footmen, Bowmen or Onagers for free. The selected ruler needs a free regiment slot and access to that unit. Normal upkeep applies.
+- **Military → Create men-at-arms** offers 108 searchable units. Standard and cultural choices use recruitment requirements. Six special units bypass normal recruitment and are limited to one personal regiment per type. Each choice needs a free slot and adds a size-1 regiment. Upkeep applies.
+- **Armies and regiment size** increases each eligible personal regiment outside combat by one size. To raise 1,000, 5,000 or 10,000 soldiers at the capital, choose an active war first. Reinforcements leave when that war ends.
 - Commanders: add 5 martial, 5 prowess or both. Add/remove Aggressive Attacker,
   Unyielding Defender, Logistician, Military Engineer, Organizer and Flexible Leader.
   Select a different commander through their portrait to edit them.

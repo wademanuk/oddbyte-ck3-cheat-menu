@@ -37,6 +37,14 @@ special_district = { type = special primary_building = port_primary }''')
   self.assertEqual(get(get(guard,'NOT'),'province_has_district'),'port_district')
   self.assertEqual(list(get(guard,'OR')),[parse('has_holding_type = castle_holding')[0]])
   self.assertEqual(get(guard,'is_coastal'),'yes')
+ def test_district_prerequisite_list_is_alternatives(self):
+  game=self.fixture('port_primary = {}')
+  (game/'common/districts').mkdir();(game/'common/holdings').mkdir()
+  (game/'common/districts/test.txt').write_text('port = { primary_building = port_primary unlocked_by = { urban_housing_district tribal_holding_district } }')
+  (game/'common/holdings/test.txt').write_text('tribal_holding = { districts = { port } }')
+  text,_=generate(game)
+  choices=[e.value for e in walk(parse(text)) if e.key=='OR' and get(e.value,'province_has_district')]
+  self.assertEqual(choices,[parse('province_has_district = urban_housing_district province_has_district = tribal_holding_district')])
  def test_expands_helpers_and_bypasses_only_intended_requirements(self):
   game=self.fixture('''
 castle_01 = { next_building = castle_02 }

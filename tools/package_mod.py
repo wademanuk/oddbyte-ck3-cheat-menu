@@ -60,6 +60,10 @@ def install_mod(source,usermod,backup_root):
  installed=usermod/source.name;external=usermod/(source.name+'.mod')
  if installed.is_symlink():raise ValueError('Installed mod directory is a symlink; refusing to replace its target')
  expected=hashes(source)
+ # A launcher thumbnail is local Workshop metadata, just like the remote ID.
+ thumbnail=installed/'thumbnail.png'
+ keep_thumbnail='thumbnail.png' not in expected and thumbnail.is_file() and not thumbnail.is_symlink()
+ if keep_thumbnail:expected['thumbnail.png']=hashlib.sha256(thumbnail.read_bytes()).hexdigest()
  content_descriptor=(source/'descriptor.mod').read_text(encoding='utf-8-sig')
  # Launcher publication IDs belong to this local installation. Keep an existing
  # Workshop association when replacing a portable package that omits that ID.
@@ -80,6 +84,7 @@ def install_mod(source,usermod,backup_root):
  with tempfile.TemporaryDirectory(prefix='.twcm-install-',dir=usermod) as temporary:
   stage=Path(temporary);new_mod=stage/source.name;new_descriptor=stage/external.name
   shutil.copytree(source,new_mod)
+  if keep_thumbnail:shutil.copy2(thumbnail,new_mod/'thumbnail.png')
   (new_mod/'descriptor.mod').write_text(content_descriptor)
   if hashes(new_mod)!=expected:raise ValueError('Staged mod differs from generated source')
   new_descriptor.write_text(descriptor)

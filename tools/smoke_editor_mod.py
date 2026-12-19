@@ -102,6 +102,11 @@ def build_overlay(destination,review=False):
  expect('district_expansion_is_idempotent','capital_province = { district_slots = scope:twcm_test_slots }')
  building_meta=generated['parity']['building_tools']
  add('capital_province = { '+' '.join('if = { limit = { province_has_district = '+key+' } remove_district_type = '+key+' }' for key in building_meta['regular_districts'])+' }')
+ if review:
+  add('capital_province = { add_province_modifier = twcm_extra_building_slot }')
+  action('clear_capacity')
+  expect('clear_empty_slots','capital_province = { NOT = { has_province_modifier = twcm_extra_building_slot } }')
+  add('capital_province = { twcm_expand_slots_effect = yes }')
  add('save_scope_value_as = { name = twcm_test_build_gold value = gold } save_scope_value_as = { name = twcm_test_district_count value = capital_province.num_districts }')
  expect('district_capital_has_free_slot','capital_province = { has_free_district_slot = yes }')
  add(dump(get(guis['twcm_ui_313_0'],'effect')))
@@ -111,6 +116,11 @@ def build_overlay(destination,review=False):
  expect('district_filled','capital_province = { any_built_regular_district = { any_district_building = { is_primary_building = no } } }')
  expect('district_construction_is_free','gold = scope:twcm_test_build_gold')
  expect('district_eligible_upgrades_complete','capital_province = { NOT = { any_built_regular_district = { any_district_building = { can_building_be_upgraded = yes is_building_being_upgraded = no } } } }')
+ if review:
+  add('capital_province = { add_province_modifier = twcm_extra_building_slot }')
+  add(dump(get(guis['twcm_editor_clear_capacity'],'effect')))
+  add('twcm_smoke_apply_effect = yes')
+  expect('keep_occupied_slots','capital_province = { has_province_modifier = twcm_extra_building_slot any_built_regular_district = { always = yes } }')
  add(dump(get(guis['twcm_ui_71_4'],'effect')))
  expect('county_popular_support_applied','capital_province.county = { has_county_modifier = twcm_popular_support }')
  add(dump(get(guis['twcm_ui_71_5'],'effect')))
@@ -234,6 +244,8 @@ def build_overlay(destination,review=False):
   add('scope:twcm_smoke_cadet = { while = { count = 16 limit = { maa_regiments_count < maa_regiments_max_count } create_maa_regiment = { type = bowmen size = 1 check_can_recruit = yes } } }')
   expect('regiment_maximum_fixture','scope:twcm_smoke_cadet = { maa_regiments_count = maa_regiments_max_count }')
   expect('regiment_slot_limit','NOT = { '+guard('twcm_editor_regiment_bowmen')+' }')
+  from review_power_cases import append_power_cases
+  append_power_cases(add,action,expect,subjects,number,make,guard,guis,meta)
  add('debug_log = "TWCM_SMOKE_END"')
  (destination/'common/scripted_triggers/twcm_smoke_guards.txt').write_text('\n'.join(k+' = {\n'+v+'\n}' for k,v in guards.items()),encoding='utf-8-sig')
  (destination/'events/twcm_smoke_events.txt').write_text('namespace = twcmsmoke\ntwcmsmoke.1 = { type = character_event hidden = yes immediate = {\n'+'\n'.join(chunks)+'\n} }\n',encoding='utf-8-sig')
@@ -263,7 +275,11 @@ def main():
   (profile/'mod'/f'{name}.mod').write_text('name="'+name+'"\npath='+json.dumps(str(path))+'\n')
  (profile/'dlc_load.json').write_text(json.dumps({'enabled_mods':['mod/twcm.mod','mod/smoke.mod'],'disabled_dlcs':[]}))
  settings=Path.home()/'Documents/Paradox Interactive/Crusader Kings III/pdx_settings.txt'
- if settings.exists():(profile/'pdx_settings.txt').write_text(settings.read_text().replace('display_mode="fullscreen"','display_mode="windowed"').replace('display_mode="borderless_fullscreen"','display_mode="windowed"'))
+ text=settings.read_text() if settings.exists() else ''
+ for key,value in [('display_mode','windowed'),('windowed_resolution','1440x900')]:
+  text,count=re.subn(r'("'+key+r'"\s*=\s*\{[^}]*?\bvalue\s*=\s*)"[^"]*"',lambda m:m[1]+json.dumps(value),text)
+  if not count:text+='\n"'+key+'"={ version=0 value="'+value+'" }\n'
+ (profile/'pdx_settings.txt').write_text(text)
  binary=GAME/'binaries/ck3.app/Contents/MacOS/ck3'
  with (work/'effect-smoke-stdout.log').open('w') as out:
   process=subprocess.Popen([str(binary),'-debug_mode','-suppress_error_log','-userdir='+str(profile),'-skip','-bookmark=bm_1066_hastings','-play=d_munster','-shutdown_after_history','-window_title=CK3 Editor Effect Checks'],cwd=GAME/'binaries',stdout=out,stderr=subprocess.STDOUT)

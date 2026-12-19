@@ -1,0 +1,7 @@
+﻿twcm_power_size = { value = province_size_level }
+twcm_total_diplomacy = { value = diplomacy }
+twcm_total_martial = { value = martial }
+twcm_total_stewardship = { value = stewardship }
+twcm_total_intrigue = { value = intrigue }
+twcm_total_learning = { value = learning }
+twcm_total_prowess = { value = prowess }

@@ -49,7 +49,7 @@ class RulerToolReview(unittest.TestCase):
     if not entry['trait']:continue
     body=self.bodies[entry['entry']['id']]
     variables=[e.value for e in walk(body) if e.key=='set_variable']
-    self.assertEqual([(get(v,'name'),get(v,'value')) for v in variables],[(entry['perk']+'_'+entry['trait'],'1')])
+    self.assertEqual([(get(v,'name'),get(v,'value')) for v in variables],[(entry['perk']+'_'+entry['trait'],'1'),('twcm_latest','flag:'+entry['entry']['id'])])
     removed={e.value for e in walk(body) if e.key=='remove_variable'}
     self.assertEqual(removed,{entry['perk']+'_'+e['trait'] for e in entries if e['perk']==entry['perk']})
  def test_guardian_changes_do_not_replace_an_unreviewed_guardian(self):

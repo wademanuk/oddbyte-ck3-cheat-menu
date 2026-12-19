@@ -63,7 +63,9 @@ def sgui(name,effect='',trigger='',shown=None,require_subject=True,allow_pending
     effect = {{ {effect} }}
 }}
 ''')
-def register(name,body,trigger='',page=None,confirm=False,description=None):
+def register(name,body,trigger='',page=None,confirm=False,description=None,remember=True):
+ if remember:
+  body+='\nif = { limit = { NAND = { has_variable = twcm_recent_1 var:twcm_recent_1 = flag:'+name+' } } set_variable = { name = twcm_latest value = flag:'+name+' } twcm_remember_effect = yes }'
  action={'body':body,'trigger':trigger,'page':page,'confirm':confirm}
  ui_actions[name]=action
  guarded=f'if = {{ limit = {{ {trigger or "always = yes"} }}\n{body}\n}}'
@@ -149,7 +151,7 @@ for source in events:
    description_text=confirmation_copy(n,key,loc[get(entry.value,'title')],loc[get(entry.value,'desc')])
    description=ui_loc(f'twcm_ui_confirm_desc_{n}_{index}',description_text)
    loc[description]=loc[description].replace('twcm_ui_target','twcm_ui_pending_target').replace('twcm_ui_other','twcm_ui_pending_other').replace('twcm_ui_claim_title','twcm_ui_pending_title').replace('twcm_ui_claim_ruler','twcm_ui_pending_ruler')
-  register(name,action_text,trigger,nav,confirm=confirmation and bool(body),description=description)
+  register(name,action_text,trigger,nav,confirm=confirmation and bool(body),description=description,remember=bool(body))
   ui_pages[n]['options'].append({'id':name,'key':key,'nav':nav,'body':bool(body)})
   ui_option_ids.setdefault(key,[]).append(name)
 
@@ -170,6 +172,8 @@ for skill in skills:
 register('twcm_ui_clear_stress','scope:twcm_target = { add_stress = -1000 }')
 legacy_confirmation_count=len(ui_pending)
 exec((ROOT/'tools/editor_actions.py').read_text(),globals())
+
+exec((ROOT/'tools/shortcut_tools.py').read_text(),globals())
 
 # Confirmation snapshots are independent of subsequent selection changes.
 confirm_branches=[]
@@ -309,7 +313,7 @@ for n,data in ui_pages.items():
   content+=textline('twcm_ui_skill_step_label')+'widget = { size = { 610 36 } '+step_buttons+' }\n'
   for skill in skills:
    key=label('twcm_ui_skill_label_'+skill,skill.title())
-   content+='widget = { size = { 610 44 }\n'+textline(key,5,3,200)+textline(f"[{subject}.GetSkill( '{skill}' )]",240,3,160,20)+button(skill+'_minus','twcm_ui_minus',f'twcm_ui_skill_{skill}_minus',450,0,68,38,tooltip=f'twcm_ui_skill_{skill}_minus_tip')+button(skill+'_plus','twcm_ui_plus',f'twcm_ui_skill_{skill}_plus',530,0,68,38,tooltip=f'twcm_ui_skill_{skill}_plus_tip')+'}\n'
+   content+='widget = { size = { 610 44 }\n'+textline(key,5,3,200)+textline(f"[{subject}.MakeScope.ScriptValue('twcm_total_{skill}')|0]",240,3,160,20)+button(skill+'_minus','twcm_ui_minus',f'twcm_ui_skill_{skill}_minus',450,0,68,38,tooltip=f'twcm_ui_skill_{skill}_minus_tip')+button(skill+'_plus','twcm_ui_plus',f'twcm_ui_skill_{skill}_plus',530,0,68,38,tooltip=f'twcm_ui_skill_{skill}_plus_tip')+'}\n'
   content+=button('character_exact','twcm_editor_page_605','twcm_editor_nav_605')
   content+=button('full_trait_browser','twcm_editor_trait_browser_label','twcm_editor_nav_601')
   for dest in [30,50,60,91,97]:content+=button('char_sub_'+str(dest),ui_pages[dest]['title'],f'twcm_ui_nav_{dest}')
@@ -334,6 +338,8 @@ for n,data in ui_pages.items():
  else:
   content+=note(short_description(n),100)
   content+=''.join(option_button(o,n) for o in data['options'])
+ for dest in {10:[820],20:[830],70:[800,810],80:[840],500:[780,790]}.get(n,[]):
+  content+=button('power_'+str(dest),'twcm_editor_page_'+str(dest),'twcm_editor_nav_'+str(dest))
  if n==400:content+=button('ownership_editor','twcm_editor_page_630','twcm_editor_nav_630')
  if n==80:
   content+=button('regiment_tools','twcm_editor_page_760','twcm_editor_nav_760')
@@ -369,26 +375,21 @@ gui=f'''window = {{
  name = "twcm_main_window"
  widgetid = "twcm_main_window"
  gfxtype = windowgfx alwaystransparent = no filter_mouse = all focuspolicy = click
- parentanchor = center size = {{ 890 720 }} layer = top
+ parentanchor = center size = "[Select_CVector2f({compact},'(CVector2f)580,490','(CVector2f)890,720')]" layer = top
  using = Window_Background using = Window_Decoration using = Window_Movable
  visible = "{ui_expr('twcm_ui_visible','IsShown')}"
- {textline('twcm_ui_title',25,12,650,27,45)}
- {button('close_window','twcm_ui_close_label','twcm_ui_close',785,12,82,34)}
- portrait_head_small = {{ datacontext = "[{subject}]" position = {{ 22 56 }} size = {{ 72 78 }} }}
- {textline('twcm_ui_actor_label',115,57,450,16,26)}
- {textline('twcm_ui_selected_name',115,81,530,20,32)}
- {button('select_self','twcm_ui_me_label','twcm_ui_self',665,63,92,34)}
- {button('legacy_menu','twcm_ui_legacy_label','twcm_ui_legacy',765,63,102,34)}
- {textline('twcm_ui_other_label',115,112,165,14,28)}
- {textline('twcm_ui_other_name',285,110,565,16,30)}
+ widget = {{ size = {{ 580 490 }} visible = "[{compact}]" {mini} }}
+ widget = {{ size = {{ 890 720 }} visible = "[Not({compact})]"
+ {full_header}
  {sidebar}
  {''.join(rendered_pages)}
  {textline('twcm_ui_footer',24,678,842,14,28)}
+ }}
  widget = {{
-  name = "twcm_modal_overlay" size = {{ 890 720 }}
+  name = "twcm_modal_overlay" size = {{ 100% 100% }} filter_mouse = all
   visible = "{ui_expr('twcm_ui_modal_visible','IsShown')}"
   background = {{ using = Background_Area_Solid }}
-  widget = {{ position = {{ 175 130 }} size = {{ 540 455 }} using = Window_Background_Popup
+  widget = {{ parentanchor = center size = {{ 540 455 }} using = Window_Background_Popup
    {textline('twcm_ui_confirm_title',20,12,485,24,35)}
    {textline('twcm_ui_pending_name',20,47,485,18,28)}
    {''.join(modal_desc)}
@@ -398,13 +399,13 @@ gui=f'''window = {{
  }}
 }}
 window = {{
- name = "twcm_hud_button" parentanchor = bottom|right position = {{ -210 -175 }} size = {{ 153 40 }} layer = hud_layer
+ name = "twcm_hud_button" parentanchor = bottom|right position = "[Select_CVector2f({is_set('twcm_reset_position')},'(CVector2f)-211,-175','(CVector2f)-210,-175')]"  size = {{ 153 40 }} layer = hud_layer
  movable = yes
  min_dist_from_screen_edge = 153
  filter_mouse = all
  tooltip = "twcm_ui_move_button"
  # The floating button otherwise intercepts clicks on the Decisions panel beneath it.
- visible = "[And(GetPlayer.IsValid, Not(IsGameViewOpen('decisions')))]"
+ visible = "[And(GetPlayer.IsValid, And(Not(IsGameViewOpen('decisions')), Not({is_set('twcm_hud_hidden')})))]"
  # Leave the grip transparent to input so the window receives the drag.
  button_standard = {{
   name = "twcm_hud_grip" size = {{ 28 40 }} alwaystransparent = yes

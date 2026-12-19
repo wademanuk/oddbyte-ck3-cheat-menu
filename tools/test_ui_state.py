@@ -21,6 +21,7 @@ class SelectionScript:
  def __init__(self):
   self.root=Character('player');self.scopes={}
   self.helpers={e.key:e.value for e in parse((MOD/'common/scripted_effects/twcm_window_effects.txt').read_text(encoding='utf-8-sig'))}
+  self.helpers.update({e.key:e.value for e in parse((MOD/'common/scripted_effects/twcm_history.txt').read_text(encoding='utf-8-sig'))})
   self.guis={e.key:e.value for e in parse((MOD/'common/scripted_guis/twcm_window_guis.txt').read_text(encoding='utf-8-sig'))}
  def resolve(self,value,here):
   if isinstance(value,list):
@@ -37,6 +38,7 @@ class SelectionScript:
     elif e.key=='min':result=max(result,operand)
     else:raise NotImplementedError(e)
    return result
+  if value.startswith('flag:'):return value
   if value=='root':return self.root
   if value=='this':return here
   if value.startswith('root.var:'):return self.root.variables.get(value.split(':',1)[1])

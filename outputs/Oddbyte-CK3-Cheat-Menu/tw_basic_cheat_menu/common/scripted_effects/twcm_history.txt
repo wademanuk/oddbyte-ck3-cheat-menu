@@ -1,0 +1,30 @@
+﻿twcm_remember_effect = {
+if = { limit = { has_variable = twcm_recent_1 NOT = { var:twcm_recent_1 = var:twcm_latest } }
+set_variable = { name = twcm_prev_0 value = var:twcm_recent_1 }
+if = { limit = { has_variable = twcm_recent_2 NOT = { var:twcm_recent_2 = var:twcm_latest } }
+set_variable = { name = twcm_prev_1 value = var:twcm_recent_2 }
+if = { limit = { has_variable = twcm_recent_3 NOT = { var:twcm_recent_3 = var:twcm_latest } }
+set_variable = { name = twcm_prev_2 value = var:twcm_recent_3 }
+if = { limit = { has_variable = twcm_recent_4 NOT = { var:twcm_recent_4 = var:twcm_latest } }
+set_variable = { name = twcm_prev_3 value = var:twcm_recent_4 }
+if = { limit = { has_variable = twcm_recent_5 NOT = { var:twcm_recent_5 = var:twcm_latest } }
+set_variable = { name = twcm_prev_4 value = var:twcm_recent_5 }
+if = { limit = { has_variable = twcm_recent_6 NOT = { var:twcm_recent_6 = var:twcm_latest } }
+set_variable = { name = twcm_prev_5 value = var:twcm_recent_6 }
+if = { limit = { has_variable = twcm_recent_7 NOT = { var:twcm_recent_7 = var:twcm_latest } }
+set_variable = { name = twcm_prev_6 value = var:twcm_recent_7 }
+if = { limit = { has_variable = twcm_recent_8 NOT = { var:twcm_recent_8 = var:twcm_latest } }
+set_variable = { name = twcm_prev_7 value = var:twcm_recent_8 }
+if = { limit = { has_variable = twcm_recent_9 NOT = { var:twcm_recent_9 = var:twcm_latest } }
+set_variable = { name = twcm_prev_8 value = var:twcm_recent_9 }
+set_variable = { name = twcm_recent_10 value = var:twcm_prev_8 } remove_variable = twcm_prev_8 }
+set_variable = { name = twcm_recent_9 value = var:twcm_prev_7 } remove_variable = twcm_prev_7 }
+set_variable = { name = twcm_recent_8 value = var:twcm_prev_6 } remove_variable = twcm_prev_6 }
+set_variable = { name = twcm_recent_7 value = var:twcm_prev_5 } remove_variable = twcm_prev_5 }
+set_variable = { name = twcm_recent_6 value = var:twcm_prev_4 } remove_variable = twcm_prev_4 }
+set_variable = { name = twcm_recent_5 value = var:twcm_prev_3 } remove_variable = twcm_prev_3 }
+set_variable = { name = twcm_recent_4 value = var:twcm_prev_2 } remove_variable = twcm_prev_2 }
+set_variable = { name = twcm_recent_3 value = var:twcm_prev_1 } remove_variable = twcm_prev_1 }
+set_variable = { name = twcm_recent_2 value = var:twcm_prev_0 } remove_variable = twcm_prev_0 }
+set_variable = { name = twcm_recent_1 value = var:twcm_latest } remove_variable = twcm_latest
+}

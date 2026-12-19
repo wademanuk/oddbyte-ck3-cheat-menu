@@ -49,6 +49,16 @@ class PackageTests(unittest.TestCase):
   for path in [installed/'descriptor.mod',external]:self.assertIn('remote_file_id="3840619967"',path.read_text())
   self.assertNotIn('remote_file_id',(self.source/'descriptor.mod').read_text())
   self.assertIn('remote_file_id',(Path(info['backup'])/installed.name/'descriptor.mod').read_text())
+ def test_local_thumbnail_survives_upgrade_without_entering_portable_package(self):
+  installed,_,_,_=self.installed_fixture()
+  (installed/'thumbnail.png').write_bytes(b'local preview')
+  info=install_mod(self.source,self.usermod,self.backups)
+  self.assertEqual((installed/'thumbnail.png').read_bytes(),b'local preview')
+  self.assertEqual(hashes(installed),info['installed_files'])
+  self.assertFalse((self.source/'thumbnail.png').exists())
+  (self.source/'thumbnail.png').write_bytes(b'new preview')
+  install_mod(self.source,self.usermod,self.backups)
+  self.assertEqual((installed/'thumbnail.png').read_bytes(),b'new preview')
  def test_explicit_source_publication_id_takes_precedence(self):
   installed,external,_,_=self.installed_fixture()
   (installed/'descriptor.mod').write_text((installed/'descriptor.mod').read_text()+'remote_file_id="111"\n')

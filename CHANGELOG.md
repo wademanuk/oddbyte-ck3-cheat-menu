@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 — Power & Politics
+
+- Manage hostile and personal schemes, remove faction members, reset discontent or disband factions.
+- Change government, crown and tribal authority, gender laws and elections on a chosen title.
+- Add six special resources and browse or clear nicknames.
+- Recruit cultural and special units, expand eligible regiments and raise temporary reinforcements for a chosen war.
+- Repeat recent actions, assign three shortcuts, switch to compact mode or hide and reset the Cheats button.
+- See both character portraits, preview exact values and clear removable Oddbyte effects in one place.
+- Update the catalogs for CK3 1.21.2 and fix bulk construction where a district accepts alternative prerequisites.
+
 ## 1.7.0 — Movable Cheats button and new editors
 
 - Drag the grip beside the floating **Cheats** button to move it.

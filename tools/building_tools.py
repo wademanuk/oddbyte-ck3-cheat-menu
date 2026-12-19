@@ -143,7 +143,11 @@ def generate_district_tools(game,buildings):
         if not types:return ''
         allowed=[Entry('OR','=',types)]
         prerequisite=get(districts[key],'unlocked_by')
-        if prerequisite:allowed.append(Entry('province_has_district','=',prerequisite))
+        # Florin 1.21.2 accepts a single key or any one of several districts.
+        if isinstance(prerequisite,list):
+            choices=[Entry('province_has_district','=',item.key) for item in prerequisite]
+            if choices:allowed.append(Entry('OR','=',choices))
+        elif prerequisite:allowed.append(Entry('province_has_district','=',prerequisite))
         for body in (districts[key],buildings[primary[key]]):
             for field in GUARDS:allowed.extend(get(body,field,[]))
         guards=re.sub(r'\broot\b','scope:twcm_build_province',dump(allowed),flags=re.I)
